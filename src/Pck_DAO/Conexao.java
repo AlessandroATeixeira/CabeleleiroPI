@@ -16,7 +16,7 @@ public class Conexao {
 
     private static final String URL = "jdbc:mysql://127.0.0.1/bd_cabeleireiro";
     private static final String login = "root";
-    private static final String senha = "1234";
+    private static final String senha = "";
 
 
     public Conexao()

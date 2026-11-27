@@ -12,7 +12,7 @@ import Pck_Model.Model_Service;
 
 public class Persistence_Service {
     private static final String LOGIN = "root";
-    private static final String SENHA = "1234";
+    private static final String SENHA = "";
 
     public void inserir(Model_Service servico) throws SQLException {
         String sql = "{CALL proc_ins_servico(?, ?)}";

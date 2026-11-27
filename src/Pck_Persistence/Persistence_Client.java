@@ -15,7 +15,7 @@ public class Persistence_Client {
     PreparedStatement oPrepared;
     ResultSet oResultSet;
     private static final String login = "root";
-    private static final String senha = "1234";
+    private static final String senha = "";
     public void PersInsClient(Model_Client Model_Client ) {
         try {
             try {

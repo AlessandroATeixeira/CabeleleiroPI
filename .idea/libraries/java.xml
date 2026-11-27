@@ -1,6 +1,8 @@
 <component name="libraryTable">
   <library name="java">
-    <CLASSES />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/Documents/mysql-connector-j-26.7.0.jar!/" />
+    </CLASSES>
     <JAVADOC />
     <SOURCES />
   </library>

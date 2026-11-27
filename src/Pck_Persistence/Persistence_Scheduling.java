@@ -8,7 +8,7 @@ import java.util.ArrayList;
 
 public class Persistence_Scheduling {
     private static final String LOGIN = "root";
-    private static final String SENHA = "1234";
+    private static final String SENHA = "";
 
     public void PersInsScheduling(Model_Scheduling modelScheduling) throws SQLException {
         String sql = "{CALL proc_ins_agendamento(?, ?, ?, ?, ?)}";

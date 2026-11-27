@@ -16,7 +16,7 @@ public class Persistence_Product {
     PreparedStatement oPrepared;
     ResultSet oResultSet;
     private static final String login = "root";
-    private static final String senha = "1234";
+    private static final String senha = "";
 
     public void PersInsProduct(Model_Product Model_Product){
         try {

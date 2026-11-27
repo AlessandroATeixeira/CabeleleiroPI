@@ -15,7 +15,7 @@ import Pck_Model.Model_Caixa;
 
 public class Persistence_Caixa {
     private static final String LOGIN = "root";
-    private static final String SENHA = "1234";
+    private static final String SENHA = "";
 
     public void PersInsCaixa(Model_Caixa movimento) throws SQLException {
         if (movimento == null) {
