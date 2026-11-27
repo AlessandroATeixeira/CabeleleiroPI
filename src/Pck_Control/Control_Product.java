@@ -26,12 +26,6 @@ public class Control_Product {
         }
 
 
-        for (Model_Product product : oPers.listProduct()){
-            if(product.getCodigo() == codigoInt){
-                throw new Exception("Ja existe um produto com esse codigo ");
-            }
-        }
-
         double valorBDouble = Double.parseDouble(valorProdB.replace(",", "."));
         if (valorBDouble < 0) {
             throw new Exception("O valor do produto não pode ser negativo.");

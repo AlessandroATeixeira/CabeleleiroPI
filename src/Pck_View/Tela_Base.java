@@ -74,11 +74,16 @@ public abstract class Tela_Base extends JPanel {
             msg = "Verifique os campos numéricos: use apenas números (ex.: código 1, valor 35,50).";
         } else if (e instanceof DateTimeParseException) {
             msg = "Data ou horário inválido. Use dd/MM/aaaa e HH:mm (ex.: 05/11/2026 e 14:30).";
-        } else if (e.getMessage() != null) {
-            msg = e.getMessage();
+        } else if (e.getMessage() != null && !e.getMessage().isBlank()) {
+            msg = e.getMessage().trim();
             if (e.getCause() != null && e.getCause().getMessage() != null) {
-                msg += "\n" + e.getCause().getMessage();
+                String causaMsg = e.getCause().getMessage().trim();
+                if (!causaMsg.isEmpty() && !msg.contains(causaMsg)) {
+                    msg += "\n" + causaMsg;
+                }
             }
+        } else if (e.getCause() != null && e.getCause().getMessage() != null) {
+            msg = e.getCause().getMessage().trim();
         } else {
             msg = e.getClass().getSimpleName();
         }
