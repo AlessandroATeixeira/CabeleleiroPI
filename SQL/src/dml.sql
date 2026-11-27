@@ -97,28 +97,8 @@ CREATE TABLE caixa (
 
 DELIMITER $$
 
--- 1) PRODUTO: impede venda com prejuizo (valorDeVenda menor que valorBruto)
-CREATE TRIGGER trg_produto_bi_preco
-BEFORE INSERT ON produto
-FOR EACH ROW
-BEGIN
-    IF NEW.valorDeVenda < NEW.valorBruto THEN
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'O valor de venda nao pode ser menor que o valor bruto de custo';
-    END IF;
-END$$
 
-CREATE TRIGGER trg_produto_bu_preco
-BEFORE UPDATE ON produto
-FOR EACH ROW
-BEGIN
-    IF NEW.valorDeVenda < NEW.valorBruto THEN
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'O valor de venda nao pode ser menor que o valor bruto de custo';
-    END IF;
-END$$
-
--- 2) CLIENTE: impede telefone duplicado entre clientes diferentes
+-- 1) CLIENTE: impede telefone duplicado entre clientes diferentes
 CREATE TRIGGER trg_cliente_bi_telefone
 BEFORE INSERT ON cliente
 FOR EACH ROW
@@ -143,7 +123,7 @@ BEGIN
     END IF;
 END$$
 
--- 3) AGENDAMENTO: impede agendar no passado, impede conflito de horario
+-- 2) AGENDAMENTO: impede agendar no passado, impede conflito de horario
 --    (intervalo minimo de 30 min entre atendimentos) e protege agendamentos ja faturados
 CREATE TRIGGER trg_agendamento_bi_regras
 BEFORE INSERT ON agendamento
@@ -191,7 +171,7 @@ BEGIN
     END IF;
 END$$
 
--- 4) ITEM DE PEDIDO: garante calculo do valor_total e baixa/devolve/ajusta estoque automaticamente
+-- 3) ITEM DE PEDIDO: garante calculo do valor_total e baixa/devolve/ajusta estoque automaticamente
 CREATE TRIGGER trg_item_bi_estoque
 BEFORE INSERT ON item
 FOR EACH ROW
@@ -257,7 +237,7 @@ BEGIN
     WHERE cod_produto = OLD.cod_produto;
 END$$
 
--- 5) CAIXA: garante integridade contabil (impede alterar ou apagar lancamentos ja feitos
+-- 4) CAIXA: garante integridade contabil (impede alterar ou apagar lancamentos ja feitos
 --    e impede lancar servico antes da data do agendamento)
 CREATE TRIGGER trg_caixa_bi_validacao
 BEFORE INSERT ON caixa
@@ -267,7 +247,7 @@ BEGIN
 
     IF NEW.origem = 'SERVICO' AND NEW.tipo = 'SAIDA' THEN
         SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Nao e permitido registrar SAIDA financeira vinculada a um servico';
+        SET MESSAGE_TEXT = 'Nao e permitido registrar saidas financeiras vinculadas a um servico';
     END IF;
 
     IF NEW.origem = 'SERVICO' AND NEW.cod_agendamento IS NOT NULL THEN
